@@ -50,41 +50,33 @@ erDiagram
   users ||--o{ calendar : "野菜を登録すると作られる"
   ownedVegetables ||--o{ calendar: "野菜を登録すると作られる"
   vegetables ||--o{ calendar: "リテンションする"
+  genre ||--|{ vegetables: "紐づいている"
 
 
 
   users {
-    bigint id PK
-    string name "ユーザー名"
-    timestamp created_at
-    timestamp deleted_at
+    user id PK
+
   }
 
   vegetables {
-    bigint id PK
-    references user FK
-    string title "投稿タイトル"
-    text content "投稿内容"
-    timestamp created_at
-    timestamp deleted_at
+    vegetables id PK
+    genre id FK
+  }
+
+ genre {
+    genre id PK
   }
 
   calendar {
-    bigint id PK
-    references post FK
-    references user FK
-    text content "コメント内容"
-    timestamp created_at
-    timestamp deleted_at
+
   }
 
   ownedVegetables {
-    bigint id PK
-    references post FK
-    references user FK
-    text content "コメント内容"
-    timestamp created_at
-    timestamp deleted_at
+    ownedvegetables id PK
+    user id FK
+    vegetables id FK
   }
+
 
 ```
