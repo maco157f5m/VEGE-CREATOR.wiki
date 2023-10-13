@@ -44,9 +44,13 @@ password：大文字小文字区別 / 英数字ミックス必須
 ## ER図
 ```mermaid
 erDiagram
-  users ||--|{ calendar : "野菜を登録すると作られる"
-  users ||--|{ ownedVegetables: "野菜を登録すると作られる"
-  vegetables ||--|{ calendar: "ユーザーが野菜を登録すると反映される"
+
+  users ||--o{ ownedVegetables : "野菜を登録すると作られる"
+  ownedVegetables ||--|{ vegetables: ""
+  users ||--o{ calendar : "野菜を登録すると作られる"
+  ownedVegetables ||--o{ calendar: "野菜を登録すると作られる"
+  vegetables ||--o{ calendar: "リテンションする"
+
 
 
   users {
@@ -82,4 +86,5 @@ erDiagram
     timestamp created_at
     timestamp deleted_at
   }
+
 ```
