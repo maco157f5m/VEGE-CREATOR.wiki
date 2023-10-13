@@ -42,4 +42,44 @@ password：大文字小文字区別 / 英数字ミックス必須
 | 収穫済み（フラグ） | TD | TD | TD | TD |
 
 ## ER図
+```mermaid
+erDiagram
+  users ||--|{ calendar : "野菜を登録すると作られる"
+  users ||--|{ ownedVegetables: "野菜を登録すると作られる"
+  vegetables ||--|{ calendar: "ユーザーが野菜を登録すると反映される"
 
+
+  users {
+    bigint id PK
+    string name "ユーザー名"
+    timestamp created_at
+    timestamp deleted_at
+  }
+
+  vegetables {
+    bigint id PK
+    references user FK
+    string title "投稿タイトル"
+    text content "投稿内容"
+    timestamp created_at
+    timestamp deleted_at
+  }
+
+  calendar {
+    bigint id PK
+    references post FK
+    references user FK
+    text content "コメント内容"
+    timestamp created_at
+    timestamp deleted_at
+  }
+
+  ownedVegetables {
+    bigint id PK
+    references post FK
+    references user FK
+    text content "コメント内容"
+    timestamp created_at
+    timestamp deleted_at
+  }
+```
